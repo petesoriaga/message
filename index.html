@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wrapped for You</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      background: radial-gradient(circle at top, #1db954 0%, #0f172a 60%);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center text-white overflow-hidden">
+
+  <!-- PAGE 1 -->
+  <section id="page1" class="absolute inset-0 flex flex-col items-center justify-center text-center transition-all duration-700">
+    <h1 class="text-5xl md:text-6xl font-bold mb-4">Your 2025 Wrapped</h1>
+
+    <button id="playBtn"
+      class="flex items-center gap-3 bg-green-500 hover:bg-green-400 text-black font-semibold px-8 py-4 rounded-full text-lg transition">
+      Play
+    </button>
+
+    <p class="mt-6 text-sm opacity-60">Press play to continue</p>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section id="page2"
+    class="absolute inset-0 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-700 px-6">
+
+    <div class="max-w-3xl bg-black/40 backdrop-blur-lg rounded-2xl p-8 md:p-12 shadow-xl overflow-y-auto max-h-[90vh]">
+      <h2 class="text-3xl font-bold mb-6 text-green-400">Dear Gabby,</h2>
+
+      <p class="leading-relaxed space-y-4 text-[15px] md:text-base">
+        Happy New Year, Gabby. I hope you’re proud of yourself for everything you survived and accomplished last year.
+        Even on the days na feeling mo wala kang masyadong nagawa, the fact that you’re still here means you kept choosing
+        to try and that alone already says so much about you. I know the year wasn’t easy, puro highs and lows, twists and
+        turns, pero I’m so, so proud of you for getting through it all.
+        <br><br>
+        Always remember this you have a home in me. A soft place to land, a shoulder you can lean on, someone you can run
+        to whether your day was beautiful or completely messy. I’ll hold space for your stories, your silence, and your
+        victories. You were never a burden, Gab. You are, and will always be, important to me.
+        <br><br>
+        I hope we’re best friends in the next life too. In every universe before and after this one, I hope we always find
+        each other. I hope in every world, I get to call you mine, and in every hard thing, you’re there with me. I don’t
+        care how or when we just meet. Because I want every universe to feel the way you make this one feel.
+        <br><br>
+        Whatever comes next, I hope we walk into it together. Just get in the room, find each other, sit across from one
+        another, drink coffee in the coffee shops we love to stay in, and be ready for whatever life throws at us. I hope
+        in the next life we don’t just cross paths we walk the same one. You telling me about your day, sending me music
+        you love, playing games together, doing life side by side.
+        <br><br>
+        Because if I have you as my best friend, every lifetime will already be good.
+        <br><br>
+        I also hope you find someone who treats you the way you deserve someone who won’t let you suffer, someone who
+        loves you gently and fully. But no matter what happens, remember this I’m here. Always. Your most favorite and
+        handsome best friend HAHAHAHA bawi ako sa birthday mo, lapit na ulit.
+        <br><br>
+        <span class="text-green-400 font-semibold">
+          Happy New Year. May 2026 bring you peace, success, love, growth, and a heart so full of joy.
+        </span>
+      </p>
+
+        <div class="text-center mt-10">
+        <button id="renewBtn"
+          class="bg-green-500 hover:bg-green-400 text-black font-semibold px-8 py-3 rounded-full transition">
+          Renew for Another Year
+        </button>
+      </div>
+    </div>
+  </section>
+
+   <!-- PAGE 3 -->
+  <section id="page3"
+    class="absolute inset-0 bg-black flex flex-col items-center justify-center opacity-0 pointer-events-none transition-all duration-700 px-6">
+
+    <h2 class="text-4xl font-bold mb-10">You have been renewed</h2>
+
+    <!-- POLAROID PHOTOS -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 rotate-[-2deg]">
+      <div class="bg-white p-3 rounded shadow-lg text-black">
+        <img src="1.jpg" class="w-full h-40 object-cover">
+      </div>
+      <div class="bg-white p-3 rounded shadow-lg text-black rotate-2">
+        <img src="2.jpg" class="w-full h-40 object-cover">
+      </div>
+      <div class="bg-white p-3 rounded shadow-lg text-black rotate-[-3deg]">
+        <img src="34.jpg" class="w-full h-40 object-cover">
+      </div>
+      <div class="bg-white p-3 rounded shadow-lg text-black rotate-1">
+        <img src="45.jpg" class="w-full h-40 object-cover">>
+      </div>
+    </div>
+
+    <div class="mt-10 text-center">
+      <button id="exitBtn" class="bg-red-500 hover:bg-red-400 text-white font-semibold px-6 py-3 rounded-full transition">
+        Exit
+      </button>
+    </div>
+  </section>
+
+  <!-- AUDIO -->
+  <audio id="audio" src="NIKI - Magnets (Lyrics).mp3"></audio>
+
+  <script>
+    const playBtn = document.getElementById("playBtn");
+    const audio = document.getElementById("audio");
+    const page1 = document.getElementById("page1");
+    const page2 = document.getElementById("page2");
+    const page3 = document.getElementById("page3");
+
+    playBtn.addEventListener("click", () => {
+      audio.play();
+
+      // transition pages
+      page1.classList.add("opacity-0", "scale-95");
+      setTimeout(() => {
+        page1.classList.add("pointer-events-none");
+        page2.classList.remove("opacity-0", "pointer-events-none");
+      }, 700);
+    });
+
+     renewBtn.addEventListener("click", () => {
+      page2.classList.add("opacity-0", "pointer-events-none");
+      page3.classList.remove("opacity-0", "pointer-events-none");
+
+      // Confetti
+      for (let i = 0; i < 60; i++) {
+        const confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor = `hsl(${Math.random()*360},100%,50%)`;
+        confetti.style.animationDuration = Math.random() * 2 + 2 + "s";
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 3000);
+           }
+    });
+
+    // Exit button: stop audio and try to close the tab/window. Fallback to opening about:blank if closing is blocked.
+    const exitBtn = document.getElementById("exitBtn");
+    if (exitBtn) {
+      exitBtn.addEventListener("click", () => {
+        // stop audio
+        audio.pause();
+        audio.currentTime = 0;
+
+        try {
+          // Try to close the window/tab (works in some browsers if allowed)
+          window.open('','_self');
+          window.close();
+
+          // Fallback: if window.close is blocked, redirect to a neutral page after a short delay
+          setTimeout(() => {
+            window.location.href = 'about:blank';
+          }, 400);
+        } catch (e) {
+          window.location.href = 'about:blank';
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
